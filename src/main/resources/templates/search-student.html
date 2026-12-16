@@ -1,0 +1,62 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Search Student</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+
+<div class="main-content">
+
+    <h1>Search Student</h1>
+
+    <form th:action="@{/students/search}" method="get">
+
+        <input type="text"
+               name="name"
+               placeholder="Enter student name"
+               th:value="${searchName}"
+               required>
+
+        <button type="submit">Search</button>
+
+    </form>
+
+    <h2>Search Results</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Age</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr th:each="student : ${students}">
+                <td th:text="${student.id}"></td>
+                <td th:text="${student.name}"></td>
+                <td th:text="${student.age}"></td>
+                <td>
+                    <a th:href="@{/students/edit/{id}(id=${student.id})}">Edit</a>
+                </td>
+            </tr>
+
+            <tr th:if="${students.isEmpty()}">
+                <td colspan="4">No students found.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <br>
+
+    <a th:href="@{/}">Back to Dashboard</a>
+
+</div>
+
+</body>
+</html>

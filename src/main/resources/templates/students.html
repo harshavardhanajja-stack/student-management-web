@@ -1,0 +1,54 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>View Students</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+
+<div class="main-content">
+
+    <h1>Student Records</h1>
+
+    <a th:href="@{/students/add}">Add New Student</a>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Age</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr th:each="student : ${students}">
+                <td th:text="${student.id}"></td>
+                <td th:text="${student.name}"></td>
+                <td th:text="${student.age}"></td>
+
+                <td>
+                    <a th:href="@{/students/edit/{id}(id=${student.id})}">
+                        Edit
+                    </a>
+
+                    <a th:href="@{/students/delete/{id}(id=${student.id})}"
+                       onclick="return confirm('Are you sure you want to delete this student?')">
+                        Delete
+                    </a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <br>
+
+    <a th:href="@{/}">Back to Dashboard</a>
+
+</div>
+
+</body>
+</html>

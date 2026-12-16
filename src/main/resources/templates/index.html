@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Student Management System</title>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <aside class="sidebar">
+        <h2>SMS</h2>
+        <p>Student Management System</p>
+
+        <nav>
+            <a th:href="@{/}">Dashboard</a>
+            <a th:href="@{/students/add}">Add Student</a>
+            <a th:href="@{/students}">View Students</a>
+            <a th:href="@{/students/search}">Search Student</a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+
+        <h1>Dashboard</h1>
+        <p>Welcome to Student Management System</p>
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>Total Students</h3>
+                <h2 th:text="${totalStudents}">0</h2>
+            </div>
+
+            <div class="card">
+                <h3>New Students (Last 7 Days)</h3>
+                <h2 th:text="${newStudents}">0</h2>
+            </div>
+
+            <div class="card">
+                <h3>System Status</h3>
+                <h2>Active</h2>
+            </div>
+
+        </div>
+
+        <section class="welcome">
+            <h2>Manage Your Students</h2>
+            <p>Add, view, update and delete student records easily.</p>
+
+            <a th:href="@{/students/add}">Add New Student</a>
+            <a th:href="@{/students}">View All Students</a>
+            <a th:href="@{/students/search}">Search Student</a>
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

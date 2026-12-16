@@ -1,0 +1,31 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Add Student</title>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+
+<div class="main-content">
+    <h1>Add New Student</h1>
+
+    <form action="/students/add" method="post">
+        <label>Student ID</label>
+        <input type="number" name="id" required>
+
+        <label>Student Name</label>
+        <input type="text" name="name" required>
+
+        <label>Student Age</label>
+        <input type="number" name="age" min="1" required>
+
+        <button type="submit">Add Student</button>
+    </form>
+
+    <a href="/">Back to Dashboard</a>
+</div>
+
+</body>
+</html>
