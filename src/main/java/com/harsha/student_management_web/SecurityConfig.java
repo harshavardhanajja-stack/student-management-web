@@ -25,7 +25,10 @@ public class SecurityConfig {
                 .requestMatchers("/css/**", "/style.css").permitAll()
                 .anyRequest().authenticated()
             )
-            .formLogin(form -> form.permitAll())
+            .formLogin(form -> form
+                .defaultSuccessUrl("/", true)
+                .permitAll()
+            )
             .logout(logout -> logout.permitAll());
 
         return http.build();
