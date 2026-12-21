@@ -17,7 +17,9 @@ import org.springframework.security.web.SecurityFilterChain;
 public class SecurityConfig {
 
     @Bean
-    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+    public SecurityFilterChain securityFilterChain(HttpSecurity http)
+            throws Exception {
+
         http
             .authorizeHttpRequests(auth -> auth
                 .requestMatchers("/css/**", "/style.css").permitAll()
@@ -36,12 +38,11 @@ public class SecurityConfig {
 
     @Bean
     public UserDetailsService userDetailsService(
-            @Value("${spring.security.user.name}") String username,
-            @Value("${spring.security.user.password}") String password,
+            @Value("${ADMIN_PASSWORD}") String password,
             PasswordEncoder passwordEncoder) {
 
         UserDetails admin = User.builder()
-                .username(username)
+                .username("admin")
                 .password(passwordEncoder.encode(password))
                 .roles("ADMIN")
                 .build();
